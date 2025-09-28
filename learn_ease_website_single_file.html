@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LearnEase — Smart Learning Companion for Kids</title>
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Small custom styles */
+    .hero-bg{background: linear-gradient(135deg,#7dd3fc 0%,#a78bfa 100%);} 
+    .card-bg{background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));}
+    .mask{filter: drop-shadow(0 8px 24px rgba(99,102,241,0.18));}
+    .bounce-y{animation: bounceY 3s infinite}
+    @keyframes bounceY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 bg-white/60 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <img src="https://img.icons8.com/emoji/48/000000/owl-emoji.png" alt="mascot" class="w-10 h-10"/>
+        <div>
+          <h1 class="text-lg font-extrabold">LearnEase</h1>
+          <p class="text-xs text-slate-500 -mt-1">Make concepts click — for every kid</p>
+        </div>
+      </a>
+      <nav class="hidden md:flex gap-6 items-center">
+        <a href="#features" class="text-sm hover:underline">Features</a>
+        <a href="#demo" class="text-sm hover:underline">Interactive Demo</a>
+        <a href="#for-parents" class="text-sm hover:underline">Parents</a>
+        <a href="#contact" class="text-sm hover:underline">Contact</a>
+        <button id="cta" class="ml-2 px-4 py-2 bg-indigo-600 text-white rounded-md shadow-md hover:bg-indigo-500">Get Started</button>
+      </nav>
+      <button id="mobile-menu-btn" class="md:hidden px-3 py-2 rounded-lg bg-white border"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero-bg py-16">
+    <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900">Learning that finally makes sense.</h2>
+        <p class="mt-4 text-lg text-slate-800/90">Adaptive lessons, playful visuals, and short hands-on activities designed for children who struggle with traditional explanations.</p>
+        <div class="mt-6 flex gap-3">
+          <button id="start-now" class="px-5 py-3 bg-white text-indigo-700 rounded-lg shadow mask">Try the Demo</button>
+          <a href="#features" class="px-5 py-3 border border-white/30 rounded-lg text-white/90">See Features</a>
+        </div>
+        <div class="mt-8 flex items-center gap-4 text-sm text-slate-700">
+          <div class="p-3 bg-white rounded-xl shadow-md mask">
+            <strong id="progress-sample">70%</strong>
+            <p class="text-xs text-slate-500">Average concept mastery</p>
+          </div>
+          <div class="p-3 bg-white rounded-xl shadow-md mask">
+            <strong>800+</strong>
+            <p class="text-xs text-slate-500">Interactive lessons</p>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="card-bg p-6 rounded-2xl shadow-xl mask">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-2xl font-bold">Fractions — Pizza Party 🍕</h3>
+              <p class="text-sm text-slate-600">Drag toppings to make equal shares. Instant hints if stuck.</p>
+            </div>
+            <img src="https://img.icons8.com/emoji/96/000000/robot-emoji.png" alt="robot" class="w-16 h-16 bounce-y"/>
+          </div>
+          <div class="mt-4 bg-white p-4 rounded-lg border">
+            <div id="interactive-area" class="flex flex-col md:flex-row gap-4">
+              <canvas id="pizza" width="320" height="240" class="rounded-lg border"></canvas>
+              <div class="flex-1">
+                <p class="text-sm mb-2">Make <strong>4 equal slices</strong>. Drag the knife or click auto-slice.</p>
+                <div class="flex gap-2">
+                  <button id="slice-btn" class="px-3 py-2 bg-indigo-600 text-white rounded">Auto-slice</button>
+                  <button id="reset-btn" class="px-3 py-2 border rounded">Reset</button>
+                </div>
+                <div id="hint" class="mt-3 text-xs text-slate-500"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -right-6 -bottom-6 p-4 bg-white rounded-full shadow-lg">
+          <img src="https://img.icons8.com/emoji/48/000000/owl-emoji.png" alt="owl"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-12">
+    <div class="max-w-5xl mx-auto px-4">
+      <h3 class="text-3xl font-bold text-center">Features</h3>
+      <p class="text-center text-slate-500 mt-2">Designed for varied learners — visual, auditory, and kinesthetic.</p>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="p-5 bg-white rounded-xl shadow-sm">
+          <h4 class="font-semibold">Concept Simplifier</h4>
+          <p class="text-sm mt-2 text-slate-600">Breaks topics into short stories and concrete analogies.</p>
+        </div>
+        <div class="p-5 bg-white rounded-xl shadow-sm">
+          <h4 class="font-semibold">Adaptive Path</h4>
+          <p class="text-sm mt-2 text-slate-600">AI adjusts the path and revisits gaps using spaced repetition.</p>
+        </div>
+        <div class="p-5 bg-white rounded-xl shadow-sm">
+          <h4 class="font-semibold">Multisensory Tools</h4>
+          <p class="text-sm mt-2 text-slate-600">Animations, narration and hands-on mini labs for practice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO (detailed) -->
+  <section id="demo" class="py-12 bg-white border-t">
+    <div class="max-w-5xl mx-auto px-4">
+      <h3 class="text-2xl font-bold">Interactive Demo — Fractions</h3>
+      <p class="text-slate-500 mt-1">A compact activity built to make the idea of 'equal parts' intuitive.</p>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="p-6 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">How it helps</h4>
+          <ul class="mt-3 text-sm text-slate-600 list-disc pl-5">
+            <li>Concrete visual (pizza) + action (drag slices)</li>
+            <li>Immediate feedback and contextual hinting</li>
+            <li>Options to simplify language and narration speed</li>
+          </ul>
+        </div>
+        <div class="p-6 bg-white rounded-lg shadow-md">
+          <h4 class="font-semibold">Try it now</h4>
+          <div class="mt-4">
+            <label class="block text-sm text-slate-700">Number of equal parts</label>
+            <input id="parts-input" type="number" min="2" max="12" value="4" class="mt-2 px-3 py-2 border rounded w-24" />
+            <div class="mt-3 flex gap-2">
+              <button id="apply-parts" class="px-3 py-2 bg-indigo-600 text-white rounded">Apply</button>
+              <button id="check-solution" class="px-3 py-2 border rounded">Check</button>
+            </div>
+            <div id="result" class="mt-3 text-sm text-slate-600"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARENT DASHBOARD MOCK -->
+  <section id="for-parents" class="py-12">
+    <div class="max-w-5xl mx-auto px-4">
+      <h3 class="text-2xl font-bold">For Parents & Teachers</h3>
+      <p class="text-slate-500 mt-1">Simple reports and specific actionable tips.</p>
+      <div class="mt-6 grid md:grid-cols-3 gap-4">
+        <div class="p-4 bg-white rounded-lg shadow-sm">
+          <h5 class="font-medium">Weekly Summary</h5>
+          <p class="text-xs text-slate-500 mt-2">Progress, weak topics, and recommended micro-lessons.</p>
+        </div>
+        <div class="p-4 bg-white rounded-lg shadow-sm">
+          <h5 class="font-medium">Activity Log</h5>
+          <p class="text-xs text-slate-500 mt-2">See which activities the child attempted and how often.</p>
+        </div>
+        <div class="p-4 bg-white rounded-lg shadow-sm">
+          <h5 class="font-medium">Coach Tips</h5>
+          <p class="text-xs text-slate-500 mt-2">Short, actionable strategies parents can try at home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTACT -->
+  <footer id="contact" class="py-8 bg-slate-800 text-white">
+    <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-3 gap-6">
+      <div>
+        <h4 class="font-bold text-lg">LearnEase</h4>
+        <p class="text-sm text-slate-300 mt-2">Helping every child understand, one concept at a time.</p>
+      </div>
+      <div>
+        <h5 class="font-semibold">Contact</h5>
+        <p class="text-sm text-slate-300 mt-2">hello@learnease.example</p>
+      </div>
+      <div>
+        <h5 class="font-semibold">Get the app</h5>
+        <div class="mt-3 flex gap-2">
+          <a href="#" class="px-3 py-2 bg-white text-slate-800 rounded">App Store</a>
+          <a href="#" class="px-3 py-2 bg-white text-slate-800 rounded">Google Play</a>
+        </div>
+      </div>
+    </div>
+    <p class="text-center text-xs text-slate-400 mt-6">© LearnEase — Demo site</p>
+  </footer>
+
+  <!-- Mobile menu (simple) -->
+  <div id="mobile-menu" class="fixed inset-0 bg-black/40 hidden z-50">
+    <div class="absolute right-0 top-0 w-64 bg-white h-full p-4 shadow-lg">
+      <button id="close-mobile" class="mb-4">Close ✕</button>
+      <nav class="flex flex-col gap-3">
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#for-parents">Parents</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- JS: Small interactive logic -->
+  <script>
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMobile = document.getElementById('close-mobile');
+    mobileBtn?.addEventListener('click', ()=> mobileMenu.classList.remove('hidden'));
+    closeMobile?.addEventListener('click', ()=> mobileMenu.classList.add('hidden'));
+
+    // Canvas pizza drawing
+    const canvas = document.getElementById('pizza');
+    const ctx = canvas.getContext('2d');
+    let parts = 4;
+    function drawPizza(n){
+      const cx = canvas.width/2, cy = canvas.height/2, r = 90;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      // base circle
+      ctx.fillStyle = '#FDE68A'; ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
+      // crust
+      ctx.lineWidth = 12; ctx.strokeStyle = '#FBBF24'; ctx.beginPath(); ctx.arc(cx,cy,r+6,0,Math.PI*2); ctx.stroke();
+      // slice lines
+      ctx.strokeStyle = '#92400E'; ctx.lineWidth = 2;
+      for(let i=0;i<n;i++){
+        const ang = (i*(2*Math.PI)/n) - Math.PI/2;
+        ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(ang)*r, cy+Math.sin(ang)*r); ctx.stroke();
+      }
+      // toppings: draw circles in each slice
+      for(let i=0;i<n;i++){
+        const ang = (i*(2*Math.PI)/n) - Math.PI/2 + (Math.PI/n);
+        const tx = cx + Math.cos(ang)*r*0.5;
+        const ty = cy + Math.sin(ang)*r*0.5;
+        ctx.fillStyle = '#EF4444'; ctx.beginPath(); ctx.arc(tx,ty,8,0,Math.PI*2); ctx.fill();
+      }
+    }
+    drawPizza(parts);
+
+    // Controls
+    document.getElementById('slice-btn').addEventListener('click', ()=>{
+      drawPizza(parts);
+      document.getElementById('hint').textContent = `Sliced into ${parts} equal pieces. Each piece is 1/${parts} of the pizza.`;
+    });
+    document.getElementById('reset-btn').addEventListener('click', ()=>{ parts=4; document.getElementById('parts-input').value = 4; drawPizza(parts); document.getElementById('hint').textContent = 'Reset to 4 pieces.'});
+    document.getElementById('apply-parts').addEventListener('click', ()=>{
+      const val = parseInt(document.getElementById('parts-input').value)||4;
+      parts = Math.min(12, Math.max(2, val));
+      drawPizza(parts);
+      document.getElementById('hint').textContent = `Try to make ${parts} equal slices. Tip: imagine cutting through the center.`;
+    });
+    document.getElementById('check-solution').addEventListener('click', ()=>{
+      document.getElementById('result').textContent = `Correct answer if you split the pizza into ${parts} equal parts is: each part = 1/${parts}. Great job!`;
+      // simple progress in localStorage
+      const key = 'learnease-progress';
+      const progress = JSON.parse(localStorage.getItem(key)||'{"mastery":0,"attempts":0}');
+      progress.attempts += 1;
+      progress.mastery = Math.min(100, progress.mastery + Math.floor(100/Math.max(4, parts)) );
+      localStorage.setItem(key, JSON.stringify(progress));
+      document.getElementById('progress-sample').textContent = progress.mastery + '%';
+    });
+
+    // CTA to demo
+    document.getElementById('start-now').addEventListener('click', ()=>{
+      document.getElementById('demo').scrollIntoView({behavior:'smooth'});
+    });
+    document.getElementById('cta').addEventListener('click', ()=> alert('Thanks — on a real product this would start onboarding!'));
+
+    // small accessible tweaks
+    document.querySelectorAll('button,input').forEach(el=> el.addEventListener('keypress', e=>{ if(e.key === 'Enter') el.click()}));
+  </script>
+</body>
+</html>
